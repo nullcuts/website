@@ -1,0 +1,49 @@
+import { studioUrl } from "@/lib/studio-url";
+export default function ResourceFrame({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <a href="#main" className="skip">
+        Skip to content
+      </a>
+      <header className="top">
+        <a className="brand" href="/preview/">
+          <img src="/assets/image-09.svg" alt="" width="28" height="25" />
+          nullcuts
+        </a>
+        <nav aria-label="Main">
+          <a className="" href="/preview/#studio">
+            How it works
+          </a>
+          <a className="" href="/preview/examples/">
+            Examples
+          </a>
+          <a className="" href="/preview/pricing/">
+            Pricing
+          </a>
+          <a className="" href={studioUrl("/auth/sign-in/")}>
+            Sign in
+          </a>
+          <a className="button" href={studioUrl("/auth/sign-up/")}>
+            Get started
+          </a>
+        </nav>
+      </header>
+      <div className="page-layout">{children}</div>
+      <footer>
+        <a className="" href="/preview/help/">
+          Help center
+        </a>{" "}
+        <a className="" href="/preview/legal/terms/">
+          Terms
+        </a>{" "}
+        <a className="" href="/preview/legal/privacy/">
+          Privacy
+        </a>
+      </footer>
+    </>
+  );
+}
