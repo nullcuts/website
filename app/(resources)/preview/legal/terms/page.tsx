@@ -1,3 +1,4 @@
+import LegalLink from "@/components/LegalLink";
 import { LegalDocument, privacyPath, supportEmail } from "../legal-document";
 
 export const metadata = {
@@ -21,7 +22,7 @@ export default function Page() {
         title: "About this preview",
         body: <>
           <p>nullcuts Studio is a browser-based workspace for planning, editing, and exporting films. These proposed terms cover the Studio preview and the linked tools available through it. This draft is for review.</p>
-          <p>The <a href={privacyPath}>Privacy Policy</a> explains local storage and what information connected features receive.</p>
+          <p>The <LegalLink href={privacyPath}>Privacy Policy</LegalLink> explains local storage and what information connected features receive.</p>
         </>,
       },
       {

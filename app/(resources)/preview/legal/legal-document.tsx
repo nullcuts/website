@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import LegalLink from "@/components/LegalLink";
 import styles from "./legal.module.css";
 
 export const privacyPath = "/preview/legal/privacy/";
@@ -27,8 +28,8 @@ export function LegalDocument({ kind, intro, shortcuts, sections }: {
     <header className={styles.hero}>
       <div className={styles.heroMeta}>
         <nav className={styles.documents} aria-label="Legal documents">
-          <a href={privacyPath} aria-current={isPrivacy ? "page" : undefined}>Privacy</a>
-          <a href={termsPath} aria-current={isPrivacy ? undefined : "page"}>Terms</a>
+          <LegalLink href={privacyPath} aria-current={isPrivacy ? "page" : undefined}>Privacy</LegalLink>
+          <LegalLink href={termsPath} aria-current={isPrivacy ? undefined : "page"}>Terms</LegalLink>
         </nav>
         <p className={styles.draft}><span aria-hidden="true" /> Studio preview draft</p>
       </div>
@@ -63,9 +64,9 @@ export function LegalDocument({ kind, intro, shortcuts, sections }: {
 
         <div className={styles.related}>
           <p>Related document</p>
-          <a href={isPrivacy ? termsPath : privacyPath}>
+          <LegalLink href={isPrivacy ? termsPath : privacyPath}>
             {isPrivacy ? "Terms of Service" : "Privacy Policy"} <span aria-hidden="true">→</span>
-          </a>
+          </LegalLink>
         </div>
       </article>
     </div>

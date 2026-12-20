@@ -12,8 +12,11 @@
   font-display: swap;
 }
 
+:global(html):has(.page) { color-scheme: light dark; }
+:global(html[data-legal-theme="light"]):has(.page) { color-scheme: light; }
+:global(html[data-legal-theme="dark"]):has(.page) { color-scheme: dark; }
+
 :global(body):has(.page) {
-  color-scheme: light dark;
   --paper: light-dark(#f6f0e6, #141311);
   --panel: light-dark(#fcf9f3, #1d1a17);
   --ink: light-dark(#211b17, #f4eae0);
@@ -283,7 +286,8 @@
 }
 
 @media print {
-  :global(body):has(.page) { color-scheme: light; --paper: white; }
+  :global(html):has(.page), :global(html[data-legal-theme]):has(.page) { color-scheme: light; }
+  :global(body):has(.page) { --paper: white; }
   :global(body):has(.page) :global(.top), :global(body):has(.page) > footer,
   .sidebar, .shortcuts, .documents, .related { display: none; }
   .page { width: 100%; padding: 0; }
