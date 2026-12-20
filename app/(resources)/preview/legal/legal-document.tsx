@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import LegalLink from "@/components/LegalLink";
+import LegalThemeSync from "@/components/LegalThemeSync";
 import styles from "./legal.module.css";
 
 export const privacyPath = "/preview/legal/privacy/";
@@ -25,6 +26,7 @@ export function LegalDocument({ kind, intro, shortcuts, sections }: {
   const title = isPrivacy ? "Privacy Policy" : "Terms of Service";
 
   return <main id="main" tabIndex={-1} className={styles.page}>
+    <LegalThemeSync />
     <header className={styles.hero}>
       <div className={styles.heroMeta}>
         <nav className={styles.documents} aria-label="Legal documents">

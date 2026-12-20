@@ -30,6 +30,7 @@ export default function Page() {
         body: <>
           <p>When you work locally, Studio saves project blueprints, imported originals, and media-library uploads in browser storage. A blueprint can contain your title, script, captions, scene notes, editing decisions, and references to media.</p>
           <p>Studio uses browser storage to remember your settings, such as theme, canvas and caption defaults, and the last film you opened. The local planner and local video render use your device. Your originals are not included when you download or sync a blueprint.</p>
+          <p>A session cookie carries your light or dark theme to the legal pages you open from Studio.</p>
         </>,
       },
       {
