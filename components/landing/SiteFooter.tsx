@@ -1,3 +1,5 @@
+import { studioHelpUrl } from "@/lib/studio-url";
+
 export default function SiteFooter() {
   return (
     <>
@@ -90,7 +92,7 @@ export default function SiteFooter() {
                 className="footer-note footer-page-links"
                 aria-label="Support and legal"
               >
-                <a href="/preview/help/">Help</a>
+                <a href={studioHelpUrl}>Help</a>
                 <a href="/preview/legal/terms/">Terms</a>
                 <a href="/preview/legal/privacy/">Privacy</a>
               </nav>

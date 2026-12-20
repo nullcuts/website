@@ -1,4 +1,4 @@
-import { studioUrl } from "@/lib/studio-url";
+import { studioHelpUrl, studioUrl } from "@/lib/studio-url";
 import LegalLink from "./LegalLink";
 export default function ResourceFrame({
   children,
@@ -35,7 +35,7 @@ export default function ResourceFrame({
       </header>
       <div className="page-layout">{children}</div>
       <footer>
-        <a className="" href="/preview/help/">
+        <a href={studioHelpUrl}>
           Help center
         </a>{" "}
         <LegalLink href="/preview/legal/terms/">
