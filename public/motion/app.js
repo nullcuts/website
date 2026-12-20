@@ -98,14 +98,19 @@ function screenFilm(index) {
   let replayStarted = null;
   let replayFinishedAt = null;
 
-  replay.addEventListener('click', () => {
-    if (reduced.matches) return;
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  function replayMark() {
+    if (reduced.matches || replayStarted !== null) return;
     replayStarted = performance.now();
     replayFinishedAt = null;
     mark.setCurrentTime(0);
     requestDraw();
+  }
+
+  replay.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') replayMark();
   });
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  replay.addEventListener('click', replayMark);
   const canvas = document.createElement('canvas');
   canvas.className = 'poster-flight__canvas';
   canvas.setAttribute('aria-hidden', 'true');
