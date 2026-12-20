@@ -4,4 +4,4 @@ export function studioUrl(path: string) {
   return new URL(path, studioOrigin).href;
 }
 
-export const studioHelpUrl = studioUrl("/app/help");
+export const studioHelpUrl = studioUrl("/help");
