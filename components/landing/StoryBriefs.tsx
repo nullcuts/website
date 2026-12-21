@@ -1,3 +1,5 @@
+import { studioUrl } from "@/lib/studio-url";
+
 export default function StoryBriefs() {
   return (
     <>
@@ -5,6 +7,7 @@ export default function StoryBriefs() {
         <div className="wrap">
           <header className="brief-intro">
             <h2 id="brief-title">Pick a story to tell.</h2>
+            <a className="guide-link" href={studioUrl("/app/create#create-starters")}>Browse starter blueprints <span aria-hidden="true">→</span></a>
           </header>
           <div className="brief-grid">
             <article className="brief">
@@ -20,9 +23,6 @@ export default function StoryBriefs() {
               <span className="brief-description">
                 Follow the light through the layers of a forest.
               </span>
-              <b>
-                Explore footage <i aria-hidden="true">→</i>
-              </b>
             </article>
             <article className="brief">
               <small>Design explainer</small>
@@ -37,9 +37,6 @@ export default function StoryBriefs() {
               <span className="brief-description">
                 Explore how buildings shape the streets between them.
               </span>
-              <b>
-                Explore footage <i aria-hidden="true">→</i>
-              </b>
             </article>
             <article className="brief">
               <small>Travel essay</small>
@@ -54,9 +51,6 @@ export default function StoryBriefs() {
               <span className="brief-description">
                 Trace the passage of time across the desert.
               </span>
-              <b>
-                Explore footage <i aria-hidden="true">→</i>
-              </b>
             </article>
           </div>
         </div>

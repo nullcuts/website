@@ -26,7 +26,7 @@ export default function StudioShowcase() {
             className="showcase-link"
             href={studioUrl("/app/projects/sample/editor/")}
           >
-            Open studio{" "}
+            Open the sample film{" "}
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path
                 d="M4 10h11m-5-5 5 5-5 5"

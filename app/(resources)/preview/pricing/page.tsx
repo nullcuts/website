@@ -12,32 +12,25 @@ export default function Page() {
           <div className="page-title">
             <div>
               <h1>Pricing</h1>
-              <p>Find a plan that fits how often you publish.</p>
+              <p>Try the local Studio preview while paid plans are in development.</p>
             </div>
-            <a className="button" href={studioUrl("/auth/sign-up/")}>
-              Get started
+            <a className="button" href={studioUrl("/app")}>
+              Open Studio
             </a>
           </div>
           <div className="sections">
             <section className="outline" id="plans">
-              <h2>Plans</h2>
+              <h2>Studio preview</h2>
               <p>
-                Compare included video credits, export quality, and project
-                limits. Plan names and prices are pending.
-              </p>
-            </section>
-            <section className="outline" id="credits">
-              <h2>How credits work</h2>
-              <p>
-                Show the credit estimate on the video plan before asking the
-                creator to start production.
+                Open the sample film or start a project in your browser. You can
+                assemble a first cut, edit in Cutroom, and export on your device.
               </p>
             </section>
             <section className="outline" id="billing">
-              <h2>Billing questions</h2>
+              <h2>Paid plans</h2>
               <p>
-                Explain renewal, plan changes, and what happens when credits run
-                out.
+                Plan prices, credits, and limits are pending. Preview signup
+                does not start a subscription.
               </p>
             </section>
           </div>

@@ -1,7 +1,7 @@
 export const metadata = {
   title: "nullcuts \u2014 Faceless by design",
   description:
-    "nullcuts.com is a studio for faceless video. Explore original motion studies and try the storyboard demo.",
+    "Make faceless films in nullcuts Studio. Start with an idea, script, or voiceover, edit in Cutroom, and export your finished film.",
   icons: { icon: "/assets/image-09.svg" },
 };
 import LandingMotion from "@/components/landing/LandingMotion";
@@ -12,6 +12,7 @@ import StudioShowcase from "@/components/landing/StudioShowcase";
 import Cinema from "@/components/landing/Cinema";
 import StudioFeatures from "@/components/landing/StudioFeatures";
 import StoryBriefs from "@/components/landing/StoryBriefs";
+import { StudioWorkflow, StudioFaq } from "@/components/landing/StudioGuide";
 import SiteHeader from "@/components/landing/SiteHeader";
 import SiteFooter from "@/components/landing/SiteFooter";
 export default function LandingPage() {
@@ -88,7 +89,9 @@ export default function LandingPage() {
         <StudioShowcase />
         <Cinema />
         <StudioFeatures />
+        <StudioWorkflow />
         <StoryBriefs />
+        <StudioFaq />
       </main>
       <SiteFooter />
       <LandingMotion />

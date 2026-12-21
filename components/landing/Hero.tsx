@@ -1,3 +1,5 @@
+import { studioUrl } from "@/lib/studio-url";
+
 export default function Hero() {
   return (
     <>
@@ -11,17 +13,20 @@ export default function Hero() {
             Turn a brief into a faceless film. Choose the shots, shape the
             rhythm, and make the final cut.
           </p>
-          <a className="cut-start" href="#briefs">
-            Explore story briefs{" "}
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path
-                d="M4 10h11m-5-5 5 5-5 5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </svg>
-          </a>
+          <div className="cut-actions">
+            <a className="cut-start" href={studioUrl("/auth/sign-up/")}>
+              Get started
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M4 10h11m-5-5 5 5-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            </a>
+            <a className="guide-link" href="#briefs">Explore story briefs</a>
+          </div>
         </div>
         <div className="cut-table">
           <div className="stock-shadow" aria-hidden="true" />

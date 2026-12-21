@@ -2277,10 +2277,30 @@ body {
   color: #fff9ec;
   border-radius: 30px;
   padding: 13px 20px;
-  margin-top: 19px;
   font-weight: 700;
   font-size: 0.88rem;
   transition: background 0.2s;
+}
+.cut-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 19px;
+}
+.guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+.guide-link:hover {
+  color: #9b3914;
+  text-decoration: underline;
 }
 .cut-start:hover {
   background: #514137;
@@ -3932,26 +3952,11 @@ body {
 }
 #briefs .brief-description {
   display: block;
-  margin: 0 0 20px;
+  margin: 0;
   color: #50504c;
   font:
     400 15px/1.48 Manrope,
     sans-serif;
-}
-#briefs .brief b {
-  margin: auto 0 0;
-  padding: 0;
-  border: 0;
-  color: #44443e;
-  font:
-    500 14px/1.4 Manrope,
-    sans-serif;
-}
-#briefs .brief b i {
-  display: inline-block;
-  margin-left: 4px;
-  font-style: normal;
-  transition: transform 0.35s ease;
 }
 #briefs .brief:focus-visible {
   outline: 2px solid #92411f;
@@ -3961,9 +3966,6 @@ body {
   #briefs .brief:hover img,
   #briefs .brief:focus-visible img {
     transform: scale(1.045);
-  }
-  #briefs .brief:hover b i {
-    transform: translateX(4px);
   }
 }
 @supports (animation-timeline: view()) {

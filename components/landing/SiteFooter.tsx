@@ -1,4 +1,4 @@
-import { studioHelpUrl } from "@/lib/studio-url";
+import { studioHelpUrl, studioUrl } from "@/lib/studio-url";
 
 export default function SiteFooter() {
   return (
@@ -17,6 +17,9 @@ export default function SiteFooter() {
             </h2>
           </div>
           <div className="footer-action">
+            <a className="button" href={studioUrl("/auth/sign-up/")}>
+              Get started
+            </a>
             <a className="text-action" href="/preview/examples/">
               Watch the films
             </a>
