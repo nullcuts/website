@@ -45,17 +45,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(188, 205, 224, 0.26) 0%, rgba(218, 229, 240, 0.10) 24%, transparent 56%),
-        radial-gradient(ellipse 90% 18% at 50% 100%, rgba(202, 217, 233, 0.26), transparent 72%);
-    }
-
     #snowfall {
       position: fixed;
       inset: 0;
@@ -319,26 +308,21 @@
       const rand = (min, max) => min + Math.random() * (max - min);
 
       function makeFlake(randomY) {
-        const roll = Math.random();
-        const layer = roll < 0.48 ? 0 : roll < 0.84 ? 1 : 2;
-        const size = layer === 0 ? rand(1.1, 2.2) : layer === 1 ? rand(2.4, 4.4) : rand(5.2, 8.8);
-        const speed = layer === 0 ? rand(14, 24) : layer === 1 ? rand(26, 44) : rand(42, 68);
-        const alpha = layer === 0 ? rand(0.28, 0.46) : layer === 1 ? rand(0.45, 0.70) : rand(0.26, 0.44);
-        const crystal = layer === 1 && Math.random() < 0.36;
+        const depth = Math.random();
+        const size = depth < 0.55 ? rand(1.1, 1.9) : depth < 0.88 ? rand(2.0, 2.9) : rand(3.0, 4.0);
+        const speed = 12 + size * 6.2 + rand(-2, 3);
+        const alpha = depth < 0.55 ? rand(0.30, 0.48) : depth < 0.88 ? rand(0.42, 0.62) : rand(0.32, 0.48);
         return {
-          layer,
+          depth: 0.45 + depth * 0.75,
           size,
           speed,
           alpha,
-          crystal,
-          x: rand(-40, width + 40),
-          y: randomY ? rand(-40, height + 20) : rand(-60, -10),
+          x: rand(-24, width + 24),
+          y: randomY ? rand(-24, height + 12) : rand(-36, -6),
           vx: 0,
-          swayAmp: layer === 0 ? rand(6, 14) : layer === 1 ? rand(14, 28) : rand(18, 36),
-          swayFreq: rand(0.45, 1.05),
+          swayAmp: rand(6, 18) * (0.6 + depth * 0.6),
+          swayFreq: rand(0.35, 0.75),
           phase: rand(0, Math.PI * 2),
-          angle: rand(0, Math.PI * 2),
-          spin: rand(-0.42, 0.42),
         };
       }
 
@@ -349,7 +333,7 @@
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const target = Math.max(46, Math.min(115, Math.round((width * height) / 14500)));
+        const target = Math.max(28, Math.min(54, Math.round((width * height) / 28000)));
         if (flakes.length === 0) {
           flakes = Array.from({ length: target }, () => makeFlake(true));
         } else if (flakes.length < target) {
@@ -359,56 +343,12 @@
         }
       }
 
-      function drawCrystal(x, y, r, angle, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle);
-        ctx.strokeStyle = `rgba(132, 156, 182, ${alpha})`;
-        ctx.lineWidth = 0.85;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const a = (i * Math.PI) / 3;
-          const cx = Math.cos(a);
-          const sy = Math.sin(a);
-          ctx.moveTo(0, 0);
-          ctx.lineTo(cx * r, sy * r);
-          const branch = r * 0.56;
-          const tick = r * 0.28;
-          ctx.moveTo(cx * branch, sy * branch);
-          ctx.lineTo(cx * branch + Math.cos(a + 0.65) * tick, sy * branch + Math.sin(a + 0.65) * tick);
-          ctx.moveTo(cx * branch, sy * branch);
-          ctx.lineTo(cx * branch + Math.cos(a - 0.65) * tick, sy * branch + Math.sin(a - 0.65) * tick);
-        }
-        ctx.stroke();
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.2)})`;
-        ctx.beginPath();
-        ctx.arc(0, 0, Math.max(0.7, r * 0.22), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
       function drawFlake(f) {
-        if (f.crystal) {
-          drawCrystal(f.x, f.y, f.size * 1.35, f.angle, f.alpha);
-          return;
-        }
-        const grad = ctx.createRadialGradient(f.x - f.size * 0.2, f.y - f.size * 0.2, 0, f.x, f.y, f.size);
-        if (f.layer === 0) {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha * 1.15})`);
-          grad.addColorStop(0.55, `rgba(156, 178, 200, ${f.alpha})`);
-          grad.addColorStop(1, 'rgba(156, 178, 200, 0)');
-        } else if (f.layer === 1) {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, f.alpha * 1.35)})`);
-          grad.addColorStop(0.45, `rgba(176, 198, 220, ${f.alpha * 0.92})`);
-          grad.addColorStop(0.82, `rgba(138, 162, 188, ${f.alpha * 0.58})`);
-          grad.addColorStop(1, 'rgba(138, 162, 188, 0)');
-        } else {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha * 1.2})`);
-          grad.addColorStop(0.42, `rgba(196, 214, 232, ${f.alpha * 0.78})`);
-          grad.addColorStop(0.78, `rgba(158, 180, 204, ${f.alpha * 0.34})`);
-          grad.addColorStop(1, 'rgba(158, 180, 204, 0)');
-        }
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, f.alpha * 1.45)})`);
+        grad.addColorStop(0.48, `rgba(205, 206, 202, ${f.alpha * 0.85})`);
+        grad.addColorStop(0.82, `rgba(176, 178, 174, ${f.alpha * 0.42})`);
+        grad.addColorStop(1, 'rgba(176, 178, 174, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
@@ -422,13 +362,12 @@
         elapsed += dt;
 
         ctx.clearRect(0, 0, width, height);
-        const gust = Math.sin(elapsed * 0.22) * 14 + Math.sin(elapsed * 0.57) * 6;
-        pointer.vx *= Math.pow(0.06, dt);
-        pointer.vy *= Math.pow(0.06, dt);
+        const gust = Math.sin(elapsed * 0.18) * 9 + Math.sin(elapsed * 0.44) * 4;
+        pointer.vx *= Math.pow(0.08, dt);
+        pointer.vy *= Math.pow(0.08, dt);
 
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
-          const depth = f.layer === 0 ? 0.55 : f.layer === 1 ? 1 : 1.45;
           const sway = Math.cos(elapsed * f.swayFreq + f.phase) * f.swayAmp;
 
           let pushX = 0;
@@ -436,23 +375,22 @@
             const dx = f.x - pointer.x;
             const dy = f.y - pointer.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < 22500) {
-              const force = (1 - d2 / 22500) * depth;
-              pushX = pointer.vx * force * 0.9 + (dx >= 0 ? 1 : -1) * force * 24;
+            if (d2 < 14400) {
+              const force = (1 - d2 / 14400) * f.depth;
+              pushX = pointer.vx * force * 0.45 + (dx >= 0 ? 1 : -1) * force * 14;
             }
           }
 
-          f.vx += (pushX - f.vx) * Math.min(1, dt * 4.5);
-          f.x += (gust * depth + sway + f.vx) * dt;
+          f.vx += (pushX - f.vx) * Math.min(1, dt * 3.8);
+          f.x += (gust * f.depth + sway + f.vx) * dt;
           f.y += f.speed * dt;
-          f.angle += f.spin * dt;
 
           if (f.y > height + f.size * 2) {
             flakes[i] = makeFlake(false);
             continue;
           }
-          if (f.x < -50) f.x = width + 40;
-          else if (f.x > width + 50) f.x = -40;
+          if (f.x < -30) f.x = width + 24;
+          else if (f.x > width + 30) f.x = -24;
 
           drawFlake(f);
         }
