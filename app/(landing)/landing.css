@@ -971,7 +971,8 @@ h1 em {
   }
   .header-inner {
     height: 61px;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
   }
   .nav {
     display: none;
@@ -994,8 +995,9 @@ h1 em {
   .menu-button {
     display: grid;
   }
-  .header-cta {
-    display: none;
+  .site-header .header-cta {
+    min-height: 44px;
+    padding-inline: 12px;
   }
   .hero {
     padding-top: 40px;
