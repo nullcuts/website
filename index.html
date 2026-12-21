@@ -33,6 +33,8 @@
     }
 
     body {
+      position: relative;
+      overflow-x: clip;
       background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
@@ -41,6 +43,33 @@
       min-height: 100svh;
       padding: clamp(22px, 3.2vw, 34px) clamp(22px, 4.5vw, 48px) clamp(20px, 3vw, 30px);
       -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(188, 205, 224, 0.26) 0%, rgba(218, 229, 240, 0.10) 24%, transparent 56%),
+        radial-gradient(ellipse 90% 18% at 50% 100%, rgba(202, 217, 233, 0.26), transparent 72%);
+    }
+
+    #snowfall {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .topbar,
+    .stage,
+    .foot {
+      position: relative;
+      z-index: 1;
     }
 
     .topbar {
@@ -154,11 +183,16 @@
       .foot a {
         transition: none;
       }
+
+      #snowfall {
+        display: none;
+      }
     }
   </style>
 </head>
 
 <body id="top">
+  <canvas id="snowfall" aria-hidden="true"></canvas>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="nullcuts home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 600" aria-hidden="true">
@@ -262,9 +296,218 @@
   </footer>
 
   <script>
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduceMotion.matches) {
       document.querySelectorAll('#nullcuts-mark .mark-anim').forEach(el => el.remove());
     }
+
+    (() => {
+      const canvas = document.getElementById('snowfall');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let raf = 0;
+      let last = 0;
+      let elapsed = 0;
+      let flakes = [];
+      let pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+      let lastPointer = { x: 0, y: 0, t: 0 };
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+
+      function makeFlake(randomY) {
+        const roll = Math.random();
+        const layer = roll < 0.48 ? 0 : roll < 0.84 ? 1 : 2;
+        const size = layer === 0 ? rand(1.1, 2.2) : layer === 1 ? rand(2.4, 4.4) : rand(5.2, 8.8);
+        const speed = layer === 0 ? rand(14, 24) : layer === 1 ? rand(26, 44) : rand(42, 68);
+        const alpha = layer === 0 ? rand(0.28, 0.46) : layer === 1 ? rand(0.45, 0.70) : rand(0.26, 0.44);
+        const crystal = layer === 1 && Math.random() < 0.36;
+        return {
+          layer,
+          size,
+          speed,
+          alpha,
+          crystal,
+          x: rand(-40, width + 40),
+          y: randomY ? rand(-40, height + 20) : rand(-60, -10),
+          vx: 0,
+          swayAmp: layer === 0 ? rand(6, 14) : layer === 1 ? rand(14, 28) : rand(18, 36),
+          swayFreq: rand(0.45, 1.05),
+          phase: rand(0, Math.PI * 2),
+          angle: rand(0, Math.PI * 2),
+          spin: rand(-0.42, 0.42),
+        };
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const target = Math.max(46, Math.min(115, Math.round((width * height) / 14500)));
+        if (flakes.length === 0) {
+          flakes = Array.from({ length: target }, () => makeFlake(true));
+        } else if (flakes.length < target) {
+          while (flakes.length < target) flakes.push(makeFlake(true));
+        } else if (flakes.length > target) {
+          flakes.length = target;
+        }
+      }
+
+      function drawCrystal(x, y, r, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(132, 156, 182, ${alpha})`;
+        ctx.lineWidth = 0.85;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          const cx = Math.cos(a);
+          const sy = Math.sin(a);
+          ctx.moveTo(0, 0);
+          ctx.lineTo(cx * r, sy * r);
+          const branch = r * 0.56;
+          const tick = r * 0.28;
+          ctx.moveTo(cx * branch, sy * branch);
+          ctx.lineTo(cx * branch + Math.cos(a + 0.65) * tick, sy * branch + Math.sin(a + 0.65) * tick);
+          ctx.moveTo(cx * branch, sy * branch);
+          ctx.lineTo(cx * branch + Math.cos(a - 0.65) * tick, sy * branch + Math.sin(a - 0.65) * tick);
+        }
+        ctx.stroke();
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.2)})`;
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(0.7, r * 0.22), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFlake(f) {
+        if (f.crystal) {
+          drawCrystal(f.x, f.y, f.size * 1.35, f.angle, f.alpha);
+          return;
+        }
+        const grad = ctx.createRadialGradient(f.x - f.size * 0.2, f.y - f.size * 0.2, 0, f.x, f.y, f.size);
+        if (f.layer === 0) {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha * 1.15})`);
+          grad.addColorStop(0.55, `rgba(156, 178, 200, ${f.alpha})`);
+          grad.addColorStop(1, 'rgba(156, 178, 200, 0)');
+        } else if (f.layer === 1) {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, f.alpha * 1.35)})`);
+          grad.addColorStop(0.45, `rgba(176, 198, 220, ${f.alpha * 0.92})`);
+          grad.addColorStop(0.82, `rgba(138, 162, 188, ${f.alpha * 0.58})`);
+          grad.addColorStop(1, 'rgba(138, 162, 188, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha * 1.2})`);
+          grad.addColorStop(0.42, `rgba(196, 214, 232, ${f.alpha * 0.78})`);
+          grad.addColorStop(0.78, `rgba(158, 180, 204, ${f.alpha * 0.34})`);
+          grad.addColorStop(1, 'rgba(158, 180, 204, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function step(now) {
+        if (!last) last = now;
+        const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+        last = now;
+        elapsed += dt;
+
+        ctx.clearRect(0, 0, width, height);
+        const gust = Math.sin(elapsed * 0.22) * 14 + Math.sin(elapsed * 0.57) * 6;
+        pointer.vx *= Math.pow(0.06, dt);
+        pointer.vy *= Math.pow(0.06, dt);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          const depth = f.layer === 0 ? 0.55 : f.layer === 1 ? 1 : 1.45;
+          const sway = Math.cos(elapsed * f.swayFreq + f.phase) * f.swayAmp;
+
+          let pushX = 0;
+          if (pointer.active) {
+            const dx = f.x - pointer.x;
+            const dy = f.y - pointer.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 22500) {
+              const force = (1 - d2 / 22500) * depth;
+              pushX = pointer.vx * force * 0.9 + (dx >= 0 ? 1 : -1) * force * 24;
+            }
+          }
+
+          f.vx += (pushX - f.vx) * Math.min(1, dt * 4.5);
+          f.x += (gust * depth + sway + f.vx) * dt;
+          f.y += f.speed * dt;
+          f.angle += f.spin * dt;
+
+          if (f.y > height + f.size * 2) {
+            flakes[i] = makeFlake(false);
+            continue;
+          }
+          if (f.x < -50) f.x = width + 40;
+          else if (f.x > width + 50) f.x = -40;
+
+          drawFlake(f);
+        }
+
+        raf = requestAnimationFrame(step);
+      }
+
+      function start() {
+        if (raf || reduceMotion.matches || document.hidden) return;
+        resize();
+        last = 0;
+        raf = requestAnimationFrame(step);
+      }
+
+      function stop() {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      window.addEventListener('resize', () => {
+        if (!reduceMotion.matches) resize();
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (event) => {
+        const now = performance.now();
+        if (lastPointer.t > 0 && now - lastPointer.t < 100) {
+          const dt = Math.max(0.016, (now - lastPointer.t) / 1000);
+          pointer.vx = Math.max(-240, Math.min(240, (event.clientX - lastPointer.x) / dt * 0.35));
+          pointer.vy = Math.max(-180, Math.min(180, (event.clientY - lastPointer.y) / dt * 0.25));
+        }
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+        lastPointer = { x: event.clientX, y: event.clientY, t: now };
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      reduceMotion.addEventListener('change', () => {
+        if (reduceMotion.matches) stop();
+        else start();
+      });
+
+      start();
+    })();
   </script>
 
 </body>
