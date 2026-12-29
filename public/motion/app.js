@@ -1,7 +1,7 @@
 const films = [
-  {name:'Above the blue', genre:'Space documentary', time:10, description:'Earth’s cloud cover curves toward the dark edge of space.', source:'/assets/video-01.mp4'},
-  {name:'City in motion', genre:'City portrait', time:8, description:'Evening light cuts through a canyon of city towers.', source:'/assets/video-02.mp4'},
-  {name:'Into the alpine', genre:'Travel journal', time:9, description:'Follow the river from the pine forest to the distant snowfields.', source:'/assets/video-03.mp4'}
+  {name:'Above the blue', genre:'Space documentary', time:10, description:'Earth’s cloud cover curves toward the dark edge of space.', source:'/assets/video-01.mp4', poster:'/assets/image-01.jpg'},
+  {name:'City in motion', genre:'City portrait', time:8, description:'Evening light cuts through a canyon of city towers.', source:'/assets/video-02.mp4', poster:'/assets/image-02.jpg'},
+  {name:'Into the alpine', genre:'Travel journal', time:9, description:'Follow the river from the pine forest to the distant snowfields.', source:'/assets/video-03.mp4', poster:'/assets/image-03.jpg'}
 ];
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -683,23 +683,6 @@ $$('[data-watch]').forEach((link) => link.addEventListener('click', (event) => {
     screenFilm(Number(link.dataset.watch) || 0);
   }
 }));
-
-const nav = $('.nav');
-const menu = $('.menu-button');
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', open);
-  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  menu.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
-}
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
-  setMenu(false);
-  menu.focus();
-});
-window.matchMedia('(max-width: 730px)').addEventListener('change', () => setMenu(false));
 
 // Each scene reads native scroll position. Nothing intercepts wheel or touch input.
 (() => {

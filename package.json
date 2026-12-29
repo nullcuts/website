@@ -7,8 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "typecheck": "tsc --noEmit"
+    "build": "next build && node scripts/check-pages.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",

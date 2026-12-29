@@ -19,7 +19,8 @@ Open http://localhost:3000 for the release page or http://localhost:3000/preview
 | ----------------------------------------------------------------------- | ----------------------------------------------------- |
 | /                                                                       | app/(release)                                         |
 | /preview/                                                               | app/(landing)/preview/page.tsx and components/landing |
-| /preview/examples/, /preview/pricing/, /preview/help/, /preview/legal/* | app/(resources)/preview                               |
+| /preview/cutroom/, /preview/showcase/, /preview/pricing/, /preview/developers/, /preview/legal/* | app/(resources)/preview |
+| /preview/examples/, /preview/help/ | Redirect to Showcase and Studio Help |
 
 Each route group owns its styles. The landing sections render as React server components. LandingMotion loads the existing player, canvas showcase and WebGL filmstrip in the browser. The filmstrip depends on the player. Media and font licenses live in public/assets.
 
@@ -30,4 +31,6 @@ pnpm typecheck
 pnpm build
 ```
 
-Publish the contents of `out/` with a static host. A host configured to serve the repository root directly must be switched to the build output before releasing this migration. The export includes the custom domain file and .nojekyll. Preview routes are publicly accessible to anyone with their URL when deployed and request exclusion from search indexing.
+The build checks the designed routes, redirects, and local links. To rerun the checks against an existing export, use `pnpm check:pages`.
+
+GitHub Pages currently serves the root of `main`. Before merging this migration, prepare a Pages deployment that publishes the contents of `out/`, which includes the custom domain file and `.nojekyll`. The Next.js source tree no longer provides the root `index.html` used by branch-based publishing. Deployed preview routes are accessible to anyone with their URL and request exclusion from search indexing.

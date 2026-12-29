@@ -7,7 +7,7 @@ export default function StoryBriefs() {
         <div className="wrap">
           <header className="brief-intro">
             <h2 id="brief-title">Pick a story to tell.</h2>
-            <a className="guide-link" href={studioUrl("/app/create#create-starters")}>Browse starter blueprints <span aria-hidden="true">→</span></a>
+            <a className="guide-link" href={studioUrl("/app/create/#create-starters")}>Browse starter blueprints <span aria-hidden="true">→</span></a>
           </header>
           <div className="brief-grid">
             <article className="brief">

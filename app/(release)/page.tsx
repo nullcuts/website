@@ -1,3 +1,5 @@
+import Snowfall from "./snowfall";
+
 export const metadata = {
   title: "nullcuts \u2014 Rolling out soon",
   description: "nullcuts \u2014 Still in the cutroom, rolling out soon.",
@@ -6,6 +8,7 @@ export const metadata = {
 export default function ReleasePage() {
   return (
     <>
+      <Snowfall />
       <header className="topbar">
         <a className="brand" href="#top" aria-label="nullcuts home">
           <svg

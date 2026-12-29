@@ -268,7 +268,7 @@
 @media print {
   :global(html):has(.page), :global(html[data-legal-theme]):has(.page) { color-scheme: light; }
   :global(body):has(.page) { --paper: white; }
-  :global(body):has(.page) :global(.top), :global(body):has(.page) > footer,
+  :global(body):has(.page) :global([data-marketing-header]), :global(body):has(.page) > footer,
   .sidebar, .shortcuts, .documents, .related { display: none; }
   .page { width: 100%; padding: 0; }
   .layout { display: block; }

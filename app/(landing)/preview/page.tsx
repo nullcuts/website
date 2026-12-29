@@ -13,7 +13,7 @@ import Cinema from "@/components/landing/Cinema";
 import StudioFeatures from "@/components/landing/StudioFeatures";
 import StoryBriefs from "@/components/landing/StoryBriefs";
 import { StudioWorkflow, StudioFaq } from "@/components/landing/StudioGuide";
-import SiteHeader from "@/components/landing/SiteHeader";
+import MarketingHeader from "@/components/MarketingHeader";
 import SiteFooter from "@/components/landing/SiteFooter";
 export default function LandingPage() {
   return (
@@ -81,7 +81,7 @@ export default function LandingPage() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <SiteHeader />
+      <MarketingHeader />
       <main id="main">
         <Hero />
         <FilmBurn />

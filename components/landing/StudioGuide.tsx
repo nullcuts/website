@@ -19,7 +19,7 @@ const steps = [
 const questions = [
   {
     question: "Can I try Studio before creating an account?",
-    answer: <>Yes. <a href={studioUrl("/app/projects/sample/editor/")}>Open the sample film</a> to explore Cutroom, or <a href={studioUrl("/app/create")}>start a film</a> in the local workspace.</>,
+    answer: <>Yes. <a href={studioUrl("/app/projects/sample/editor/")}>Open the sample film</a> to explore Cutroom, or <a href={studioUrl("/app/create/")}>start a film</a> in the local workspace.</>,
   },
   {
     question: "Can I bring my own footage or narration?",

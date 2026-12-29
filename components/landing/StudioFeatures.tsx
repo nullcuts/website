@@ -187,7 +187,7 @@ export default function StudioFeatures() {
                 </svg>
               </div>
               <p>See how a city changes as the light falls.</p>
-              <a href="/preview/examples/" data-watch="1">
+              <a href="/preview/showcase/" data-watch="1">
                 Explore the city<span aria-hidden="true"> ›</span>
               </a>
             </article>
@@ -289,7 +289,7 @@ export default function StudioFeatures() {
               <p>
                 Explore the contrast between orbital, urban, and alpine footage.
               </p>
-              <a href="/preview/examples/" data-watch="0">
+              <a href="/preview/showcase/" data-watch="0">
                 Explore orbital footage<span aria-hidden="true"> ›</span>
               </a>
             </article>
@@ -410,7 +410,7 @@ export default function StudioFeatures() {
                 Rotate the globe to discover different views of the same
                 landscape.
               </p>
-              <a href="/preview/examples/" data-watch="2">
+              <a href="/preview/showcase/" data-watch="2">
                 Explore the alpine<span aria-hidden="true"> ›</span>
               </a>
             </article>
@@ -498,7 +498,7 @@ export default function StudioFeatures() {
                 </svg>
               </div>
               <p>Watch three short films about place and perspective.</p>
-              <a href="/preview/examples/">
+              <a href="/preview/showcase/">
                 Explore the films<span aria-hidden="true"> ›</span>
               </a>
             </article>
