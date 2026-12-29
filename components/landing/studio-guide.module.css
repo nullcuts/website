@@ -1,0 +1,114 @@
+.workflow,
+.faq {
+  --guide-ink: #272720;
+  --guide-muted: #55554d;
+  --guide-line: #d8d2c7;
+  background: #f3f0e9;
+  color: var(--guide-ink);
+  border-top: 1px solid var(--guide-line);
+  padding-block: clamp(58px, 7.5vw, 106px);
+  scroll-margin-top: 24px;
+}
+
+.inner {
+  width: min(calc(100% - 36px), 88%, 1192px);
+}
+
+.workflow h2,
+.faq h2 {
+  font: 400 clamp(36px, 4.5vw, 70px)/1.04 Georgia, serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 54px);
+  margin: clamp(28px, 4.5vw, 57px) 0 0;
+  padding-inline-start: 0;
+  list-style-position: inside;
+}
+
+.steps li {
+  border-top: 1px solid var(--guide-line);
+  padding-top: 16px;
+}
+
+.steps li::marker {
+  color: #99411f;
+  font: 400 0.875rem/1.45 var(--mono);
+}
+
+.steps h3 {
+  margin: 8px 0;
+  font: 400 clamp(22px, 2.4vw, 32px)/1.15 Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.steps p,
+.questions p {
+  color: var(--guide-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.steps p { max-width: 36ch; }
+
+.faq {
+  background: #f8f7f3;
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: start;
+}
+
+.faqLayout header a { margin-top: 12px; }
+
+.questions { border-top: 1px solid var(--guide-line); }
+.questions details { border-bottom: 1px solid var(--guide-line); }
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 56px;
+  padding-block: 12px;
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary:hover { color: #99411f; }
+.questions p { max-width: 59ch; padding: 7px 26px 16px 0; }
+.questions a { color: #99411f; text-decoration: underline; text-underline-offset: 3px; }
+
+.indicator {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #99411f;
+}
+
+.indicator::before,
+.indicator::after {
+  content: "";
+  position: absolute;
+  inset: 50% 1px auto;
+  border-top: 1px solid currentColor;
+}
+
+.indicator::after { rotate: 90deg; }
+.questions details[open] .indicator::after { display: none; }
+
+@media (max-width: 730px) {
+  .inner { width: calc(100% - 36px); }
+  .steps, .faqLayout { grid-template-columns: minmax(0, 1fr); }
+  .steps { gap: 18px; }
+}

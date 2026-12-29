@@ -1,0 +1,8 @@
+import "./release.css";
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body id="top">{children}</body>
+    </html>
+  );
+}
