@@ -59,10 +59,6 @@
 
 .heroMeta {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 20px;
   margin-bottom: clamp(24px, 4vw, 44px);
 }
 
@@ -89,22 +85,6 @@
 
 .documents a:hover { color: var(--ink); }
 .documents a[aria-current] { background: var(--well); color: var(--ink); }
-
-.draft {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--quiet);
-  font: .75rem/1.45 var(--mono);
-}
-
-.draft span {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-}
 
 .hero h1 {
   margin-bottom: 13px;

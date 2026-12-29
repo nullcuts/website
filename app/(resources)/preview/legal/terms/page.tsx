@@ -3,25 +3,25 @@ import { LegalDocument, privacyPath, supportEmail } from "../legal-document";
 
 export const metadata = {
   title: "Terms of Service · nullcuts",
-  description: "Proposed terms for the nullcuts Studio preview, including local projects, linked tools, footage rights, and publishing responsibilities.",
+  description: "Terms for using nullcuts Studio, connecting tools, and sharing films.",
   icons: { icon: "/assets/image-09.svg" },
 };
 
 export default function Page() {
   return <LegalDocument
     kind="terms"
-    intro="The proposed terms for making, editing, and exporting films in the nullcuts Studio preview."
+    intro="Rules for using nullcuts Studio and sharing the films you make."
     shortcuts={[
       { id: "content", title: "Your work", summary: "The material you bring and the films you make." },
       { id: "publishing", title: "Footage and output", summary: "Check licenses, credits, and claims before publishing." },
-      { id: "account", title: "Studio access", summary: "Use the preview locally or connect an authorized API." },
+      { id: "account", title: "Studio access", summary: "Work on your device or connect a workspace you can access." },
     ]}
     sections={[
       {
         id: "scope",
-        title: "About this preview",
+        title: "About nullcuts Studio",
         body: <>
-          <p>nullcuts Studio is a browser-based workspace for planning, editing, and exporting films. These proposed terms cover the Studio preview and the linked tools available through it. This draft is for review.</p>
+          <p>nullcuts Studio is a browser-based workspace for planning, editing, and exporting films. These terms cover Studio and the tools you connect to it.</p>
           <p>The <LegalLink href={privacyPath}>Privacy Policy</LegalLink> explains local storage and what information connected features receive.</p>
         </>,
       },
@@ -29,7 +29,7 @@ export default function Page() {
         id: "account",
         title: "Accounts and access",
         body: <>
-          <p>You can use the local workspace without creating a hosted account. Account and email actions shown in the preview are simulated. Linked projects require credentials accepted by the configured project API.</p>
+          <p>You can use the local workspace without creating a hosted account. Linked projects use a Studio account and the permissions of the selected workspace.</p>
           <p>Use credentials and permissions you are authorized to use. Keep tokens private and remove the connection from Studio when you finish using a shared browser.</p>
         </>,
       },
@@ -59,15 +59,15 @@ export default function Page() {
       },
       {
         id: "billing",
-        title: "Billing and the preview",
-        body: <p>The Studio preview does not turn sign-up into a purchase or start a subscription. If paid plans become available, review the price, included usage, renewal terms, and cancellation or refund terms presented before purchase.</p>,
+        title: "Billing and subscriptions",
+        body: <p>Creating an account does not start a paid subscription. If you choose a paid plan, review its price, included usage, renewal, cancellation, and refund terms before you buy.</p>,
       },
       {
         id: "changes",
         title: "Availability and backups",
         body: <>
-          <p>Preview features may change. Rendering depends on browser and device support, and connected tools depend on their configured services. Keep separate copies of your original media, blueprints, and exports that you need to retain.</p>
-          <p>Nothing in this draft limits rights you have under applicable law.</p>
+          <p>Features may change over time. Rendering depends on browser and device support, and connected tools depend on their configured services. Keep separate copies of your original media, blueprints, and exports that you need to retain.</p>
+          <p>Nothing in these terms limits rights you have under applicable law.</p>
         </>,
       },
       {

@@ -12,7 +12,7 @@ export default function Page() {
           <div className="page-title">
             <div>
               <h1>Pricing</h1>
-              <p>Try the local Studio preview while paid plans are in development.</p>
+              <p>Plan, edit, and export on your device without a subscription.</p>
             </div>
             <a className="button" href={studioUrl("/app")}>
               Open Studio
@@ -20,18 +20,15 @@ export default function Page() {
           </div>
           <div className="sections">
             <section className="outline" id="plans">
-              <h2>Studio preview</h2>
+              <h2>On-device Studio</h2>
               <p>
                 Open the sample film or start a project in your browser. You can
                 assemble a first cut, edit in Cutroom, and export on your device.
               </p>
             </section>
             <section className="outline" id="billing">
-              <h2>Paid plans</h2>
-              <p>
-                Plan prices, credits, and limits are pending. Preview signup
-                does not start a subscription.
-              </p>
+              <h2>Connected workflows</h2>
+              <p>Link projects to a workspace with authorized access. Creating an account does not start a paid subscription.</p>
             </section>
           </div>
         </div>

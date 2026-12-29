@@ -33,7 +33,6 @@ export function LegalDocument({ kind, intro, shortcuts, sections }: {
           <LegalLink href={privacyPath} aria-current={isPrivacy ? "page" : undefined}>Privacy</LegalLink>
           <LegalLink href={termsPath} aria-current={isPrivacy ? undefined : "page"}>Terms</LegalLink>
         </nav>
-        <p className={styles.draft}><span aria-hidden="true" /> Studio preview draft</p>
       </div>
       <h1>{title}</h1>
       <p className={styles.intro}>{intro}</p>

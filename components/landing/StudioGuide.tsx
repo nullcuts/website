@@ -35,7 +35,7 @@ const questions = [
   },
   {
     question: "Are paid plans available?",
-    answer: <>The local Studio preview is available to try. Paid plans and pricing are pending. <a href="/preview/pricing/">See current preview access.</a></>,
+    answer: <>You can edit and export on your device without a subscription. <a href="/preview/pricing/">See what’s included.</a></>,
   },
 ];
 

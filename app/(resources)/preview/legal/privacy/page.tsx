@@ -2,7 +2,7 @@ import { LegalDocument, supportEmail } from "../legal-document";
 
 export const metadata = {
   title: "Privacy Policy · nullcuts",
-  description: "How the nullcuts Studio preview stores local films and handles data when you use linked projects, AI suggestions, or footage search.",
+  description: "How nullcuts Studio stores local films and handles data when you use linked projects, AI suggestions, or footage search.",
   icons: { icon: "/assets/image-09.svg" },
 };
 
@@ -20,7 +20,7 @@ export default function Page() {
         id: "scope",
         title: "What this covers",
         body: <>
-          <p>This notice describes the current nullcuts Studio preview, including local editing and optional connected tools. The preview sign-in, sign-up, verification, and password reset screens simulate account actions. They do not create hosted accounts or send account emails.</p>
+          <p>This policy covers local editing in nullcuts Studio and the optional tools you connect to it. When you sign up for a linked workspace, the account service handles sign-in and device sessions. Verification and password recovery use the configured mail service.</p>
           <p>If you contact support, the information you send is used to respond and investigate your request. Share only what is needed to explain the issue.</p>
         </>,
       },
